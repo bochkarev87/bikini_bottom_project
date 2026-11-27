@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+data/raw/
+data/*.download
+models/
+work/
+outputs/
+*.pdf
+*_session.json
+*.jsonl

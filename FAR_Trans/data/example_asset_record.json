@@ -1,0 +1,16 @@
+{
+  "file": "asset_information.csv",
+  "csv_line_including_header": 2,
+  "record_id": "GRF000011004",
+  "record": {
+    "ISIN": "GRF000011004",
+    "assetName": "DHLOS PET OTE",
+    "assetShortName": "DELPOIB",
+    "assetCategory": "MTF",
+    "assetSubCategory": "Balanced",
+    "marketID": "AEDAK",
+    "sector": "",
+    "industry": "",
+    "timestamp": "2018-01-02"
+  }
+}

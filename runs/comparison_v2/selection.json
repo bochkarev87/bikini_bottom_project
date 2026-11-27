@@ -1,0 +1,12 @@
+{
+  "pairs": 1185387,
+  "positives": 30420,
+  "combined_fit_seconds": 224.93191752199982,
+  "selected": "blend",
+  "selection_means": {
+    "shallow": 0.07148688073444044,
+    "deep": 0.07128691188568834,
+    "blend": 0.07150436564677684,
+    "previous": 0.07091841362075937
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "latest_buy": {
+    "users": 2000,
+    "nonempty_truth_users": 242,
+    "empty_truth_users": 1758,
+    "ndcg_at_10": 0.06280528235147449,
+    "ndcg_at_10_nonempty": 0.5190519202601197
+  },
+  "latest_buy_or_sell": {
+    "users": 2000,
+    "nonempty_truth_users": 242,
+    "empty_truth_users": 1758,
+    "ndcg_at_10": 0.06033335362686514,
+    "ndcg_at_10_nonempty": 0.4986227572468193
+  },
+  "cbf": {
+    "users": 2000,
+    "nonempty_truth_users": 242,
+    "empty_truth_users": 1758,
+    "ndcg_at_10": 0.036752749729075274,
+    "ndcg_at_10_nonempty": 0.3037417332981428
+  },
+  "popularity": {
+    "users": 2000,
+    "nonempty_truth_users": 242,
+    "empty_truth_users": 1758,
+    "ndcg_at_10": 0.038365689332632846,
+    "ndcg_at_10_nonempty": 0.3170718126663872
+  },
+  "shallow": {
+    "users": 2000,
+    "nonempty_truth_users": 242,
+    "empty_truth_users": 1758,
+    "ndcg_at_10": 0.06542984524479904,
+    "ndcg_at_10_nonempty": 0.5407425226842896
+  },
+  "deep": {
+    "users": 2000,
+    "nonempty_truth_users": 242,
+    "empty_truth_users": 1758,
+    "ndcg_at_10": 0.0645312414521556,
+    "ndcg_at_10_nonempty": 0.5333160450591372
+  },
+  "blend": {
+    "users": 2000,
+    "nonempty_truth_users": 242,
+    "empty_truth_users": 1758,
+    "ndcg_at_10": 0.06571779763910741,
+    "ndcg_at_10_nonempty": 0.5431222945380778
+  },
+  "previous": {
+    "users": 2000,
+    "nonempty_truth_users": 242,
+    "empty_truth_users": 1758,
+    "ndcg_at_10": 0.06340291263052715,
+    "ndcg_at_10_nonempty": 0.523991013475431
+  }
+}

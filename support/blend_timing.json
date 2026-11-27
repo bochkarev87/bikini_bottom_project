@@ -1,0 +1,9 @@
+{
+  "model": "blend",
+  "matched_rows": 1000,
+  "fit_with_training_data_seconds": 191.52326520199995,
+  "evaluation_preparation_seconds": 7.913726629999928,
+  "ranking_seconds": 0.901047157999983,
+  "pairs": 1185387,
+  "positives": 30420
+}

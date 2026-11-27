@@ -1,0 +1,52 @@
+{
+  "source": "https://researchdata.gla.ac.uk/1658/1/FAR-Trans.zip",
+  "source_doi": "10.5525/gla.researchdata.1658",
+  "files_sha256": {
+    "customer_information.csv": "c4ad52ebca90e32bf3df5eb64f362b7a3437b77d978b22627cc46927fe7064af",
+    "close_prices.csv": "6ba1fe8390b31dfb3ab4e3e824910f9e8da4684cb6074cdb82eb6422a323656d",
+    "questionnaires.csv": "f4a902f7ac344f70708433a40d33163972da1652d6f91a42e3e280b17eedcea0",
+    "limit_prices.csv": "b5a9bc304e2a4a31f5e3d0959b22c5c6135b69f13ce6f92123fc7e1e92600c8f",
+    "asset_information.csv": "33f9897b14087068fba53a0bc9e24a0031b096bd3ad3e977e534153f29b7a590",
+    "markets.csv": "009d5764b5eb59e979d8c22954482cf7bb8ed5fdb3382a6fb03f3c6cd1316960",
+    "README.txt": "5aa20b492c9fe18c8b5a147ad13fae99862c78aea59cbf542b734b5eef9ea072",
+    "transactions.csv": "358871fa1311a802799df86e56c3d633513566965b01412d058e0f8fbe6cd54b"
+  },
+  "counts": {
+    "asset_snapshot_rows": 836,
+    "unique_assets": 806,
+    "transaction_rows": 388048,
+    "unique_customers": 29090,
+    "buy_rows": 228913,
+    "customer_snapshot_rows": 32468
+  },
+  "asset_category_rows": {
+    "MTF": 318,
+    "Stock": 293,
+    "Bond": 225
+  },
+  "transaction_date_range": [
+    "2018-01-02",
+    "2022-11-30"
+  ],
+  "customer_rows_questionnaire_after_snapshot": 12501,
+  "negative_transaction_id_rows": 38019,
+  "buy_rows_on_2018_01_02": 35686,
+  "provenance_note": "The dataset paper describes reconstructed and retimed transactions. The release README does not document negative IDs as a synthetic-record flag; exclusions by ID sign are diagnostic only.",
+  "example": {
+    "file": "asset_information.csv",
+    "csv_line_including_header": 2,
+    "record_id": "GRF000011004",
+    "record": {
+      "ISIN": "GRF000011004",
+      "assetName": "DHLOS PET OTE",
+      "assetShortName": "DELPOIB",
+      "assetCategory": "MTF",
+      "assetSubCategory": "Balanced",
+      "marketID": "AEDAK",
+      "sector": "",
+      "industry": "",
+      "timestamp": "2018-01-02"
+    }
+  },
+  "status": "Only source inspection and data audit were run; no recommender training, LLM inference or ranking evaluation."
+}

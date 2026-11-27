@@ -1,0 +1,15 @@
+{
+  "identical_export_rows": 1000,
+  "baseline_and_v1_reproduced_on": [
+    "2021-01-01",
+    "2021-04-01",
+    "2021-08-01",
+    "2021-11-01",
+    "2022-02-01",
+    "2022-05-01",
+    "2022-08-01",
+    "2021-06-01"
+  ],
+  "full_and_cbf_rankings_validated_on": 11,
+  "exported_method": "refresh"
+}

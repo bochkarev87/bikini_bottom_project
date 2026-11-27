@@ -1,0 +1,16 @@
+{
+  "refresh": {
+    "users": 2000,
+    "nonempty_truth_users": 105,
+    "empty_truth_users": 1895,
+    "ndcg_at_10": 0.030310797138230802,
+    "ndcg_at_10_nonempty": 0.5773485169186819
+  },
+  "refresh_cbf50": {
+    "users": 2000,
+    "nonempty_truth_users": 105,
+    "empty_truth_users": 1895,
+    "ndcg_at_10": 0.018189297543955086,
+    "ndcg_at_10_nonempty": 0.34646281036104926
+  }
+}

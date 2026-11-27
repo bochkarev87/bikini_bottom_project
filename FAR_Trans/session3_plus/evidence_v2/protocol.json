@@ -1,0 +1,112 @@
+{
+  "horizon_days": 30,
+  "repeat_allowed": true,
+  "empty_truth": "zero",
+  "seed_hash": "42:",
+  "metric": "binary macro nDCG@10",
+  "training": "Fixed candidates: 2020. Refresh: six pre-anchor quarters as listed in summary.",
+  "development": [
+    [
+      "2021-01-01",
+      1000
+    ],
+    [
+      "2021-04-01",
+      1000
+    ],
+    [
+      "2021-08-01",
+      1000
+    ],
+    [
+      "2021-11-01",
+      1000
+    ],
+    [
+      "2022-02-01",
+      2000
+    ],
+    [
+      "2022-05-01",
+      2000
+    ],
+    [
+      "2022-08-01",
+      2000
+    ]
+  ],
+  "holdout": [
+    [
+      "2022-09-01",
+      2000
+    ],
+    [
+      "2022-10-01",
+      2000
+    ],
+    [
+      "2022-11-01",
+      2000
+    ]
+  ],
+  "teaching": [
+    [
+      "2021-06-01",
+      100
+    ]
+  ],
+  "input_sha256": {
+    "transactions.csv": "358871fa1311a802799df86e56c3d633513566965b01412d058e0f8fbe6cd54b",
+    "asset_information.csv": "33f9897b14087068fba53a0bc9e24a0031b096bd3ad3e977e534153f29b7a590",
+    "customer_information.csv": "c4ad52ebca90e32bf3df5eb64f362b7a3437b77d978b22627cc46927fe7064af",
+    "close_prices.csv": "6ba1fe8390b31dfb3ab4e3e824910f9e8da4684cb6074cdb82eb6422a323656d"
+  },
+  "starter_sha256": "c19b21adeb824737d09835fb5b8818e2d310fee83e5af909eaf8897ea1705b24",
+  "cohorts": {
+    "2021-01-01": {
+      "count": 1000,
+      "ordered_users_sha256": "36db400e7e32696e7a8a79d814f51bff206feb52a6b3d6a3c6fc55f441b1a705"
+    },
+    "2021-04-01": {
+      "count": 1000,
+      "ordered_users_sha256": "007336bbd10200257e7ace4d0e6847619128d9adb02274885d23e1e05b30cafd"
+    },
+    "2021-08-01": {
+      "count": 1000,
+      "ordered_users_sha256": "d5ce2d3adc9588b329723f3507b4ac65ee6e0e24009f9c9e2dbc1ac2a2777699"
+    },
+    "2021-11-01": {
+      "count": 1000,
+      "ordered_users_sha256": "fe15470188f013e7c5da9663c840d52a13616d990d888de05d568dafaafb2a0a"
+    },
+    "2022-02-01": {
+      "count": 2000,
+      "ordered_users_sha256": "098d04bf24b51121902b210165e3995114b67e6f526620f57be7d7e74feabd60"
+    },
+    "2022-05-01": {
+      "count": 2000,
+      "ordered_users_sha256": "fcb2f9dc10430f3d8fb106a54e8a79ef82a1373c52d33eae84422868f73225b6"
+    },
+    "2022-08-01": {
+      "count": 2000,
+      "ordered_users_sha256": "b6d1afcdd8d85eb1c7a97108fe82cb41fd5712c5cc7ea5157c312f8662e84abd"
+    },
+    "2021-06-01": {
+      "count": 100,
+      "ordered_users_sha256": "972a3f05e7b95416aab5311bab05d73bb91419e8c4b072a0e2c6e09691ce31a1"
+    },
+    "2022-09-01": {
+      "count": 2000,
+      "ordered_users_sha256": "f783b0bd7f752d1418fc85dbcef36db507a08c32ae05cfaa34bba5af74b9a6d1"
+    },
+    "2022-10-01": {
+      "count": 2000,
+      "ordered_users_sha256": "908187a6aac6c9afe5cd9ec9480542509e32d0f8e2aaa25f79ac89f335e659b7"
+    },
+    "2022-11-01": {
+      "count": 2000,
+      "ordered_users_sha256": "12745961e8292427dd3fb79fe816417b28d1c2b1d22ceae6fd79f0189e28f742"
+    }
+  },
+  "protocol_sha256": "e847231e8d7328fc4e943ee1e7f21c9d072dddd66d896d9f19123595f88ab6b0"
+}

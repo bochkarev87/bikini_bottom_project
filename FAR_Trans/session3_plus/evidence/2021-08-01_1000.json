@@ -1,0 +1,78 @@
+{
+  "protocol_sha256": "c0922d628be5a453412fc63985ff4cee8ee261b29b86d41156c84dc335cb0f86",
+  "metrics": {
+    "popularity": {
+      "users": 1000,
+      "nonempty_truth_users": 91,
+      "empty_truth_users": 909,
+      "ndcg_at_10": 0.01609026240180559,
+      "ndcg_at_10_nonempty": 0.17681607034951197
+    },
+    "cbf": {
+      "users": 1000,
+      "nonempty_truth_users": 91,
+      "empty_truth_users": 909,
+      "ndcg_at_10": 0.0224182611631609,
+      "ndcg_at_10_nonempty": 0.2463545182764934
+    },
+    "latest_buy": {
+      "users": 1000,
+      "nonempty_truth_users": 91,
+      "empty_truth_users": 909,
+      "ndcg_at_10": 0.041457508178098845,
+      "ndcg_at_10_nonempty": 0.45557701294614117
+    },
+    "latest_buy_or_sell": {
+      "users": 1000,
+      "nonempty_truth_users": 91,
+      "empty_truth_users": 909,
+      "ndcg_at_10": 0.04131242585058588,
+      "ndcg_at_10_nonempty": 0.45398270165478993
+    },
+    "recent_demand": {
+      "users": 1000,
+      "nonempty_truth_users": 91,
+      "empty_truth_users": 909,
+      "ndcg_at_10": 0.01312796880644961,
+      "ndcg_at_10_nonempty": 0.14426339347746825
+    },
+    "hybrid_cbf50": {
+      "users": 1000,
+      "nonempty_truth_users": 91,
+      "empty_truth_users": 909,
+      "ndcg_at_10": 0.03213331972697831,
+      "ndcg_at_10_nonempty": 0.3531134035931683
+    },
+    "hybrid": {
+      "users": 1000,
+      "nonempty_truth_users": 91,
+      "empty_truth_users": 909,
+      "ndcg_at_10": 0.03215155707211599,
+      "ndcg_at_10_nonempty": 0.3533138139792966
+    },
+    "boosted": {
+      "users": 1000,
+      "nonempty_truth_users": 91,
+      "empty_truth_users": 909,
+      "ndcg_at_10": 0.0424676820017009,
+      "ndcg_at_10_nonempty": 0.46667782419451537
+    },
+    "boosted_cbf50": {
+      "users": 1000,
+      "nonempty_truth_users": 91,
+      "empty_truth_users": 909,
+      "ndcg_at_10": 0.03373207613654644,
+      "ndcg_at_10_nonempty": 0.37068215534666416
+    }
+  },
+  "coverage": {
+    "cbf50": 76,
+    "hybrid50": 177,
+    "positives": 219
+  },
+  "preparation_seconds": 6.517895848999956,
+  "hybrid_generation_seconds": 0.3317260230011243,
+  "boosted_generation_seconds": 3.2825640309993105,
+  "wall_seconds": 12.255654224999944,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]"
+}
