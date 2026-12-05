@@ -1,45 +1,105 @@
-# HW3 / FAR-Trans / bikini bottom
+# FAR-Trans recommendation experiments
 
-**Итоговый прогон Ильи на Windows:** ансамбль `blend`, полный каталог допустимых активов, дата отсечения 1 июня 2021 г., 100 пользователей. Средний nDCG@10 — **0,0341**. Прежний классификатор на тех же пользователях набрал **0,0319**. Англоязычный индивидуальный отчёт находится в `HW3_report.pdf`.
+The implemented temporal ranker, Windows launcher, measured development results and reproduction steps are in [session3_plus](session3_plus/README.md). For the latest model comparison use `run_v2_windows.cmd` and the [v2 experiment guide](session3_plus/README_v2.md). The original Session 1 study plan follows.
 
-## Запуск на Windows
+# Does Shuffled-Ranking Aggregation Help on FAR-Trans?
 
-Распакуйте папку `homework3final` в `jin` на рабочем столе. В примерах ниже PowerShell открыт в `homework3final`. Нужен 64-битный Python 3.12 с командой `py -3.12`. Первый запуск модели устанавливает пакеты из интернета. Датасет уже включён.
+**Course:** Machine Learning and Recommender Systems / LLM4Rec, HSE  
+**Team:** bikini bottom  
+**Member:** Maxim Ryabinskiy (Рябинский Максим)  
+**Milestone:** Homework 7 / Session 1, Define  
+**Track:** Ranker  
+**Status:** research plan and reproducible data audit. No recommender training, LLM inference or nDCG evaluation has run.
 
-**Пересчитать метрику по сохранённым прогнозам.** Нужна только стандартная библиотека Python. Скрипт проверяет 1000 строк, берёт покупки из исходного FAR-Trans и считает метрику курса.
+## Research question
 
-```powershell
-py -3.12 .\support\verify_june.py
+Does Borda aggregation of three shuffled rerankings by the same frozen LLM improve mean nDCG@10 against future purchases over one shuffled reranking for the common FAR-Trans evaluation users?
+
+The one-pass control is the first of the three runs. Candidate sets, user information, model, prompt and decoding stay fixed. A classical content-based recommender supplies the candidates and a no-LLM reference.
+
+Three-pass aggregation is already studied in the literature. This is a controlled domain replication and transfer study on FAR-Trans with asset identities masked and the same restricted structured inputs. It does not propose a new aggregation algorithm or budget.
+
+## Repository contents
+
+```text
+data/
+  FAR-Trans.zip                 Unmodified public dataset archive
+  FAR-Trans-README.txt          Original release documentation
+  example_asset_record.json     Actual public asset record used in Session 1
+docs/
+  study_plan.md                 Planned comparison, metrics and limitations
+  data_provenance.md            Source, license, timestamps and reconstruction risks
+evidence/
+  source_manifest.json          Archive and eight source-file SHA-256 hashes
+  data_audit.json               Reproduced descriptive checks, not model results
+scripts/
+  prepare_data.py               Verify and unpack the pinned archive
+  audit_data.py                 Reproduce and verify the committed audit
 ```
 
-Ожидаемые поля — `all_users_ndcg_at_10 = 0.03409571594101472` и `buyers = 11`.
+Individual PDF reports and AI-session exports are submitted through the course assignment channel. They are not stored in this repository.
 
-**Обучить ансамбль заново и получить прогнозы.**
+## Reproduce the completed checks
 
-```powershell
-cd .\FAR_Trans
-.\predict_windows.cmd --cutoff 2021-06-01 --users 100 --method blend --pool full --output outputs\june_blend.csv
-fc.exe /b outputs\june_blend.csv session3_plus\evidence_v2\june_blend_predictions.csv
+Requires Python 3.9 or later. All scripts use the standard library; no pip installation, API key or model download is needed.
+
+Run from the repository root:
+
+```sh
+python3 scripts/prepare_data.py
+python3 scripts/audit_data.py --verify
 ```
 
-CSV содержит `user_id, rank, ISIN`. Для повторения отбора моделей на семи окнах, июньской проверки и трёх последующих проверок из той же папки запустите `.\run_v2_windows.cmd`. Новые результаты пишутся в `FAR_Trans\outputs\comparison_v2`. Исходные результаты пакета находятся отдельно в `runs\comparison_v2`.
+The first command verifies the archive and each of the eight source files, then unpacks to the ignored `data/raw/FAR-Trans/` directory. The second must print:
 
-## Что взять в HW4
+```text
+PASS: audit exactly matches committed evidence.
+```
 
-| Условие | Модель и основание |
-|---|---|
-| Разрешён выбор из всего каталога | Явно укажите `--method blend --pool full`. Ансамбль получил 0,0351 на трёх поздних окнах против 0,0339 у прежней модели. Рекомендация учитывает эти публичные результаты. |
-| Нужно воспроизвести первоначальное правило отбора | `--method selected` загружает выбор из сохранённой сводки и переобучает `refresh`. Он выиграл по среднему на семи окнах (0,0729). |
-| Зафиксированы 50 кандидатов исходного CBF | Среди проверенных на июне вариантов лучший — `--method boosted --pool cbf50` с 0,0298. Ансамбль на том же пуле получил 0,0284. Для иного предписанного пула потребуется адаптация к официальному формату. |
+To save a fresh result:
 
-Когда курс опубликует общий протокол, подставьте его дату, когорту и политику кандидатов. Для списка клиентов используйте `--users-file` с одним известным ID на строку. Детали формата и обучения — в `FAR_Trans/session3_plus/README_v2.md`.
+```sh
+python3 scripts/audit_data.py --output outputs/reproduced_audit.json
+```
 
-## Состав пакета
+The scripts resolve their default data paths relative to their own location. When invoking them outside the repository, use the full script path. If the bundled archive is absent, `python3 scripts/prepare_data.py --download` fetches the pinned public release and checks its SHA-256. A changed release or modified raw file causes a failure instead of silently changing the evidence.
 
-- `HW3_report.pdf` — индивидуальный отчёт Ильи, обновлённый по доступному экспериментальному PDF. Исходный именной отчёт Максима в предоставленных файлах отсутствовал.
-- `report/build_report.py` — редактируемый источник PDF. Для пересборки нужен пакет ReportLab. Скрипт читает измерения из `support` и `FAR_Trans/session3_plus/evidence*`.
-- `FAR_Trans` — рабочий код, скрипты запуска, зафиксированные версии библиотек, исходный архив данных, лицензии и контрольные суммы. Материалы Session 1 в `docs` описывают первоначальный план.
-- `runs/comparison_v2` — все 11 прогонов, поимённые прогнозы по обезличенным идентификаторам, nDCG каждого пользователя и зафиксированный выбор конфигурации. В `runs/course_baselines_june` — контексты и четыре бейзлайна исходного стартера. В `runs/v1_june` — предыдущий классификатор и его абляция.
-- `support/verify_june.py`, `verified_june.json` — проверка nDCG, примеры попадания и промаха ансамбля. `time_blend.py` и `blend_timing.json` — отдельный замер обучения, подготовки и ранжирования. Для повторного замера после установки зависимостей используйте Python из `FAR_Trans/.venv`.
-- `support/experiment.bundle` — локальный снимок Git проекта с кодом и датасетом. Его можно восстановить командой `git clone -b hw3 support/experiment.bundle hw3-source`. Идентификатор в `experiment_commit.txt` относится к этому снимку. Публикация в командный GitHub не выполнялась.
-- `support/homework3.md` — исходное задание. Для индивидуальной сдачи к PDF нужно отдельно приложить собственный экспорт AI-сессии. Исходные ответы Qwen и нативный экспорт разговора в переданных материалах отсутствуют. CSV и контексты стартера содержат экспериментальные данные и не заменяют экспорт сессии.
+## Verified data facts
+
+| Check | Downloaded release |
+|---|---:|
+| Asset snapshot rows | 836 |
+| Unique assets | 806 |
+| Transaction rows | 388,048 |
+| Buy rows, including release reconstruction | 228,913 |
+| Distinct transacting customers | 29,090 |
+| Customer snapshot rows | 32,468 |
+| Published transaction-date range | 2018-01-02 to 2022-11-30 |
+| Customer rows with questionnaire date after snapshot date | 12,501 |
+
+These are descriptive checks of the pinned release. They are not ranking scores or evidence of a successful recommendation model. See the complete audit for file hashes, the example record and additional provenance diagnostics.
+
+## Planned comparison and pending decisions
+
+- **C0:** classical content/popularity ordering, no LLM.
+- **C1:** one shuffled LLM reranking.
+- **C3:** Borda aggregation of three shuffled rerankings; C1 reuses the first pass.
+
+The primary outcome is future-purchase nDCG@10. Stability, invalid outputs, runtime and cost are separate diagnostics. The student's stated position is to consider a stability benefit even when nDCG@10 does not improve, while assessing the additional cost explicitly.
+
+The official eligible asset universe, evaluated users, cut dates and label/exclusion rules are **pending** in the supplied course instructions. Development assumptions in the plan are not presented as the official benchmark. Full evaluation must follow the same common protocol for all methods.
+
+## Data source and attribution
+
+FAR-Trans is a public dataset released by the University of Glasgow under **CC BY 4.0**. The bundled archive and original README are unchanged. The example JSON and audit are derived from that release.
+
+Javier Sanz-Cruzado Puig, Nikolaos Droukas and Richard McCreadie, *FAR-Trans: An Investment Dataset for Financial Asset Recommendation*, 2024. Copyright holder: National Bank of Greece.
+
+- [Dataset and license record](https://researchdata.gla.ac.uk/1658/)
+- [Dataset DOI: 10.5525/gla.researchdata.1658](https://doi.org/10.5525/gla.researchdata.1658)
+- [Dataset paper](https://arxiv.org/abs/2407.08692)
+- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## Work attribution
+
+Source inspection, the audit scripts and documentation were prepared with Codex assistance. The repository documents executed checks separately from planned experiments. It does not claim manual checks that have not occurred or contributions from absent teammates.
